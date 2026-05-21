@@ -1,0 +1,44 @@
+name: GM
+options:
+  bundleIdPrefix: com.reece
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.0"
+
+targets:
+  GM:
+    type: application
+    platform: iOS
+    sources: [GMApp]
+    info:
+      path: GMApp/Info.plist
+      properties:
+        CFBundleDisplayName: GM
+        UILaunchStoryboardName: LaunchScreen
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.reece.gm
+      SWIFT_VERSION: "5.0"
+
+  GMKeyboard:
+    type: app-extension
+    platform: iOS
+    sources: [GMKeyboard]
+    info:
+      path: GMKeyboard/Info.plist
+      properties:
+        NSExtension:
+          NSExtensionAttributes:
+            IsASCIICapable: false
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: false
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.reece.gm.keyboard
+      SWIFT_VERSION: "5.0"
+    dependencies:
+      - target: GM
+        embed: false
